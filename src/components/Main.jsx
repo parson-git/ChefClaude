@@ -1,4 +1,13 @@
+import IngredientsList from "./main/IngredientsList"
+
 export default function Main() {
+    const ingredients = ["Chicken breasts", "Most of the main spices", "Olive oil", "Heavy cream", "Chicken broth", "Parmesan cheese", "Spinach"]
+
+    const ingredientsItems = ingredients.map(ingredient => (
+        <li>{ingredient}</li>
+    ))
+
+
     return (
         <main>
             <form action="">
@@ -10,6 +19,10 @@ export default function Main() {
                 />
                 <button>Add ingredient</button>
             </form>
+
+            <IngredientsList 
+                ingredients={ingredientsItems}
+            />
         </main>
     )
 }
