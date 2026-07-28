@@ -1,4 +1,5 @@
 import IngredientsList from "./main/IngredientsList"
+import ClaudeRecipe from "./main/ClaudeRecipe"
 
 export default function Main() {
     const ingredients = ["Chicken breasts", "Most of the main spices", "Olive oil", "Heavy cream", "Chicken broth", "Parmesan cheese", "Spinach"]
@@ -23,6 +24,8 @@ export default function Main() {
             <IngredientsList 
                 ingredients={ingredientsItems}
             />
+
+            <ClaudeRecipe />
         </main>
     )
 }
