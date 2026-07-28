@@ -27,6 +27,7 @@ form > input {
     flex-grow: 1;
     min-width: 133px;
     max-width: 399px;
+    height: 38px;
     border: 1px solid #D1D5DB;
     border-radius: 6px;
     padding: 9px 13px;
@@ -95,4 +96,23 @@ form > button::before {
     width: 115px;
     height: 38px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.recipe-container {
+    margin: 63px;
+}
+
+.recipe-container > h2 {
+    font-size: 1.875rem;
+}
+
+.suggested-recipe-container {
+    color: #475467;
+    line-height: 28px;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+.suggested-recipe-container ul li, .suggested-recipe-container ol li {
+    margin-bottom: 8px;
 }
