@@ -1,17 +1,24 @@
 import IngredientsList from "./main/IngredientsList"
 import ClaudeRecipe from "./main/ClaudeRecipe"
 
+import React from 'react'
+
 export default function Main() {
-    const ingredients = ["Chicken breasts", "Most of the main spices", "Olive oil", "Heavy cream", "Chicken broth", "Parmesan cheese", "Spinach"]
+    const [ingredients, setIngredients] = React.useState([])
 
     const ingredientsItems = ingredients.map(ingredient => (
         <li>{ingredient}</li>
     ))
 
+    function addIngredient(formData) {
+        const newIngredient = formData.get("ingredient")
+        setIngredients(prevIngredients => [...prevIngredients, newIngredient])
+    }
+
 
     return (
         <main>
-            <form action="">
+            <form action={addIngredient}>
                 <input 
                     type="text"
                     placeholder="e.g. oregano"
@@ -21,11 +28,12 @@ export default function Main() {
                 <button>Add ingredient</button>
             </form>
 
+            {ingredients.length > 0 &&
             <IngredientsList 
                 ingredients={ingredientsItems}
-            />
+            />}
 
-            <ClaudeRecipe />
+            {/* <ClaudeRecipe /> */}
         </main>
     )
 }

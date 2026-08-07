@@ -8,13 +8,15 @@ export default function IngredientsList(props) {
                     {props.ingredients}
                 </ul>
             </section>
+            
+            {props.ingredients.length > 3 &&
             <section className="get-recipe-container">
                 <article>
                     <h3>Ready for a recipe?</h3>
                     <p>Generate a recipe from your list of ingredients.</p>
                 </article>
                 <button>Get a recipe</button>
-            </section>
+            </section>}
         </>
     )
 }
