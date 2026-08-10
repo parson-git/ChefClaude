@@ -15,6 +15,12 @@ export default function Main() {
         setIngredients(prevIngredients => [...prevIngredients, newIngredient])
     }
 
+    const [isShown, setIsShown] = React.useState(false)
+
+    function showRecipe() {
+        setIsShown(true)
+    }
+
 
     return (
         <main>
@@ -31,9 +37,10 @@ export default function Main() {
             {ingredients.length > 0 &&
             <IngredientsList 
                 ingredients={ingredientsItems}
+                toggleShow={showRecipe}
             />}
 
-            {/* <ClaudeRecipe /> */}
+            {isShown && <ClaudeRecipe />}
         </main>
     )
 }
