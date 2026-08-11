@@ -5,6 +5,8 @@ import { getRecipeFromDeepSeek } from "../services/ai"
 
 export default function Main() {
     const [ingredients, setIngredients] = React.useState([])
+    const [recipe, setRecipe] = React.useState(false)
+    const [isLoading, setIsLoading] = React.useState(false)
 
     const ingredientsItems = ingredients.map(ingredient => (
         <li>{ingredient}</li>
@@ -15,11 +17,16 @@ export default function Main() {
         setIngredients(prevIngredients => [...prevIngredients, newIngredient])
     }
 
-    const [recipe, setRecipe] = React.useState(false)
-
     async function getRecipe() {
-        const recipeMarkdown = await getRecipeFromDeepSeek(ingredients)
-        setRecipe(recipeMarkdown)
+        setIsLoading(true)
+        setRecipe(false)
+
+        try {
+            const recipeMarkdown = await getRecipeFromDeepSeek(ingredients)
+            setRecipe(recipeMarkdown)
+        } finally {
+            setIsLoading(false)
+        }
     }
 
     return (
@@ -38,7 +45,18 @@ export default function Main() {
             <IngredientsList 
                 ingredients={ingredientsItems}
                 getRecipe={getRecipe}
+                isLoading={isLoading}
             />}
+
+            {isLoading && (
+                <section className="suggested-recipe-container loading" aria-live="polite" aria-busy="true">
+                    <div className="circle" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </section>
+            )}
 
             {recipe && <ClaudeRecipe recipe={recipe} />}
         </main>
