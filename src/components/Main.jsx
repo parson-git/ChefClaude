@@ -1,7 +1,7 @@
 import IngredientsList from "./main/IngredientsList"
 import ClaudeRecipe from "./main/ClaudeRecipe"
-
 import React from 'react'
+import { getRecipeFromDeepSeek } from "../services/ai"
 
 export default function Main() {
     const [ingredients, setIngredients] = React.useState([])
@@ -15,12 +15,12 @@ export default function Main() {
         setIngredients(prevIngredients => [...prevIngredients, newIngredient])
     }
 
-    const [isShown, setIsShown] = React.useState(false)
+    const [recipe, setRecipe] = React.useState(false)
 
-    function showRecipe() {
-        setIsShown(true)
+    async function getRecipe() {
+        const recipeMarkdown = await getRecipeFromDeepSeek(ingredients)
+        setRecipe(recipeMarkdown)
     }
-
 
     return (
         <main>
@@ -37,10 +37,10 @@ export default function Main() {
             {ingredients.length > 0 &&
             <IngredientsList 
                 ingredients={ingredientsItems}
-                toggleShow={showRecipe}
+                getRecipe={getRecipe}
             />}
 
-            {isShown && <ClaudeRecipe />}
+            {recipe && <ClaudeRecipe recipe={recipe} />}
         </main>
     )
 }
